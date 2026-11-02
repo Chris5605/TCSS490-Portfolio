@@ -31,11 +31,11 @@ const projects = [
   },
   {
     number: 4,
-    image: "/Placeholder04.png",
-    website: null,
-    title: "Crossstitch Pattern Generator",
+    image: "/FatBearOrWeak01.png",
+    website: "https://github.com/SZBro/Project_For_Someone_Else",
+    title: "Fat Bear or Weak",
     description:
-      "A tool that converts an image of the users choice into a readible, stitchable cross-stitch pattern, with a variable level of difficulty, detail, and colors.",
+      "A work in progress top down game where players attempt to eat as much food as possible to become the fattest bear at fat bear week. Users can catch and consume a variety of food, fight other bears over strategic locations, and become the biggest bear the river has ever seen.",
   },
   {
     number: 5,
