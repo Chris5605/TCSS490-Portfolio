@@ -12,6 +12,7 @@ const projects = [
     title: "Portfolio Webpage",
     description:
       "A portfolio webpage showcasing my projects and ideas for the future. Check in later to see what I make!",
+    reflection: ""
   },
   {
     number: 2,
@@ -20,6 +21,8 @@ const projects = [
     title: "Binary Sun - VST Distortion Pedal",
     description:
       "I had never been fully happy with any of the virtual distortion effects I have used with my guitar, so I created my own. It comes equipped with a set of two distortion engines, one handling high frequencies and the other handling low, and it allows you to combine them for a truly unique sound.",
+    reflection: 
+      "This is the first project I have undertaken that truly took advantage of AI. It was unsettling at first, not being in the drivers seat, and it almost felt too easy. However, it allowed me to build out a fairly robust plugin in just a few hours, which would've probably taken weeks without help. I would like to continue to develop these plugins, especially with a more hands-on approach so that I can learn the intricacies of VST, but for now I think this is a good introduction. If you want to use the plugin yourself, go ahead! I will tweak it here and there as I use it for my own use, so stay tuned!"
   },
   {
     number: 3,
@@ -28,14 +31,17 @@ const projects = [
     title: "PalettePal",
     description:
       "As a colorblind person, finding outfit colors that match can sometimes be a struggle. With Palette Pal, you can use a photo, a color, or an item from your virtual closet to get suggested color suggestions to make your outfit pop.",
+    reflection: ""
   },
   {
     number: 4,
     image: "/FatBearOrWeak01.png",
-    website: "https://github.com/SZBro/Project_For_Someone_Else",
+    website: "https://szbro.github.io/Project_For_Someone_Else/",
     title: "Fat Bear or Weak",
     description:
-      "A work in progress top down game where players attempt to eat as much food as possible to become the fattest bear at fat bear week. Users can catch and consume a variety of food, fight other bears over strategic locations, and become the biggest bear the river has ever seen.",
+      "A cozy top down game where players attempt to eat as much food as possible to become the fattest bear at fat bear week. Users can catch and consume a variety of food, fight other bears over strategic locations, and become the biggest bear the river has ever seen.",
+    reflection: 
+      "Me and Skyler brainstormed this game to be a fun passtime for us to enjoy with our girlfriends, who both like bears and cozy games. Due to me not having claude access, I left the heavy duty development to Skyler and instead focused on the gameplay, the music, and the overall experience. I really enjoyed working with Skyler, and it was nice to be able to include my human creativity with the AI's technical prowess to create a cohesive game."
   },
   {
     number: 5,
@@ -44,6 +50,7 @@ const projects = [
     title: "Washington Transit Simulation",
     description:
       "Washington traffic sucks, but how can we resolve it? This simulation aims to model traffic patterns and test potential solutions to improve transit efficiency, including changes to highways, rail, and public transportation.",
+    reflection: ""
   },
 ];
 
@@ -226,6 +233,8 @@ export default function Home() {
                     </h3>
                     <p className="text-xs leading-5 text-white/80 sm:text-sm sm:leading-6">
                       {project.description}
+                      <br/><br/>
+                      {project.reflection}
                     </p>
                   </div>
                 </Link>
