@@ -47,9 +47,9 @@ const projects = [
     number: 5,
     image: "/Placeholder05.png",
     website: null,
-    title: "Washington Transit Simulation",
+    title: "Untitled Moonshot Project",
     description:
-      "Washington traffic sucks, but how can we resolve it? This simulation aims to model traffic patterns and test potential solutions to improve transit efficiency, including changes to highways, rail, and public transportation.",
+      "I am working with Skyler again to develop a project develops an AI pipeline that can predict Rotten Tomatoes scores. As of right now, we only have produced technical/planning documents.",
     reflection: ""
   },
 ];
