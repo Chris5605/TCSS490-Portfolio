@@ -49,7 +49,7 @@ const projects = [
     website: null,
     title: "Untitled Moonshot Project",
     description:
-      "I am working with Skyler again to develop a project develops an AI pipeline that can predict Rotten Tomatoes scores. As of right now, we only have produced technical/planning documents.",
+      "Week 2 project update: basic setup has been implemented, including setting up the database, basic project strucutre, and importing datasets for testing. We have discovered multiple rules regarding Rotten Tomatoes web scraping and Washington State gambling laws that seem to be largely redirecting the direction the project will have to go in.",
     reflection: ""
   },
 ];
