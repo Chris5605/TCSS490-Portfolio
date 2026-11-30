@@ -45,11 +45,11 @@ const projects = [
   },
   {
     number: 5,
-    image: "/Placeholder05.png",
-    website: null,
+    image: "/Placeholder06.png",
+    website: "https://github.com/SZBro/rt-forecast",
     title: "Untitled Moonshot Project",
     description:
-      "Week 2 project update: basic setup has been implemented, including setting up the database, basic project strucutre, and importing datasets for testing. We have discovered multiple rules regarding Rotten Tomatoes web scraping and Washington State gambling laws that seem to be largely redirecting the direction the project will have to go in.",
+      "Week 3 project update: continued work massaging data, a live server that automatically collects and processes data, and evaluation of the market baseline.",
     reflection: ""
   },
 ];
