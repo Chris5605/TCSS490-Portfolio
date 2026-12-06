@@ -12,7 +12,7 @@ const projects = [
     title: "Portfolio Webpage",
     description:
       "A portfolio webpage showcasing my projects and ideas for the future. Check in later to see what I make!",
-    reflection: ""
+    reflection: "This project is still a work in progress, as it won't be able to show many more projects in a visible way. I built the webpage using Next.js, a stack I am quite familiar with, so that the only thing holding me back is my own creativity."
   },
   {
     number: 2,
@@ -31,7 +31,7 @@ const projects = [
     title: "PalettePal",
     description:
       "As a colorblind person, finding outfit colors that match can sometimes be a struggle. With Palette Pal, you can use a photo, a color, or an item from your virtual closet to get suggested color suggestions to make your outfit pop.",
-    reflection: ""
+    reflection: "Palette pal was intended to be a full stack project, combining the basic frontend with a backend that would allow users to save information between sessions. This hasn't been implemented yet, but I will do so pretty soon I hope."
   },
   {
     number: 4,
