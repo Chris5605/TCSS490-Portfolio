@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 
 const projects = [
   {
     number: 1,
     image: "/Placeholder01.png",
-    website: "https://github.com/Chris5605/TCSS490-Portfolio",
+    website: "https://tcss-490-portfolio.vercel.app/",
+    repo: "https://github.com/Chris5605/TCSS490-Portfolio",
     title: "Portfolio Webpage",
     description:
       "A portfolio webpage showcasing my projects and ideas for the future. Check in later to see what I make!",
@@ -17,7 +17,8 @@ const projects = [
   {
     number: 2,
     image: "/BinarySunDistortion.png",
-    website: "https://github.com/Chris5605/Binary-Sun",
+    website: null,
+    repo: "https://github.com/Chris5605/Binary-Sun",
     title: "Binary Sun - VST Distortion Pedal",
     description:
       "I had never been fully happy with any of the virtual distortion effects I have used with my guitar, so I created my own. It comes equipped with a set of two distortion engines, one handling high frequencies and the other handling low, and it allows you to combine them for a truly unique sound.",
@@ -28,6 +29,7 @@ const projects = [
     number: 3,
     image: "/PalettePal.png",
     website: "https://palette-pal-three.vercel.app/",
+    repo: "https://github.com/Chris5605/Palette-Pal",
     title: "PalettePal",
     description:
       "As a colorblind person, finding outfit colors that match can sometimes be a struggle. With Palette Pal, you can use a photo, a color, or an item from your virtual closet to get suggested color suggestions to make your outfit pop.",
@@ -37,6 +39,7 @@ const projects = [
     number: 4,
     image: "/FatBearOrWeak01.png",
     website: "https://szbro.github.io/Project_For_Someone_Else/",
+    repo: "https://github.com/SZBro/Project_For_Someone_Else",
     title: "Fat Bear or Weak",
     description:
       "A cozy top down game where players attempt to eat as much food as possible to become the fattest bear at fat bear week. Users can catch and consume a variety of food, fight other bears over strategic locations, and become the biggest bear the river has ever seen.",
@@ -46,7 +49,8 @@ const projects = [
   {
     number: 5,
     image: "/Placeholder06.png",
-    website: "https://github.com/SZBro/rt-forecast",
+    website: null,
+    repo: "https://github.com/SZBro/rt-forecast",
     title: "Untitled Moonshot Project",
     description:
       "Week 3 project update: continued work massaging data, a live server that automatically collects and processes data, and evaluation of the market baseline.",
@@ -58,6 +62,7 @@ export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
   const [focusedProject, setFocusedProject] = useState<number | null>(null);
+  const [lockedProject, setLockedProject] = useState<number | null>(null);
   const theme = darkMode
     ? {
         page: "bg-[#171815] text-[#f2f1eb]",
@@ -177,67 +182,133 @@ export default function Home() {
             </h2>
             <span className={`text-xs ${theme.muted}`}>05 frames</span>
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {projects.map((project) => {
+              const isLocked = lockedProject === project.number;
               const isActive =
-                hoveredProject === project.number ||
-                focusedProject === project.number;
+                isLocked ||
+                (lockedProject === null &&
+                  (hoveredProject === project.number ||
+                    focusedProject === project.number));
 
               return (
-                <Link
+                <article
                   key={project.number}
-                  href={project.website ?? "/"}
-                  aria-label={`Visit ${project.title}`}
                   onMouseEnter={() => setHoveredProject(project.number)}
                   onMouseLeave={() => setHoveredProject(null)}
                   onFocus={() => setFocusedProject(project.number)}
-                  onBlur={() => setFocusedProject(null)}
-                  className={`group relative aspect-video overflow-hidden rounded-sm border transition-colors duration-300 ${theme.frame}`}
+                  onBlur={(event) => {
+                    const nextFocusedElement = event.relatedTarget;
+                    if (
+                      !(nextFocusedElement instanceof Node) ||
+                      !event.currentTarget.contains(nextFocusedElement)
+                    ) {
+                      setFocusedProject(null);
+                    }
+                  }}
+                  className={`group relative aspect-square overflow-hidden rounded-sm border transition-colors duration-300 ${theme.frame}`}
                 >
                   {project.image && (
                     <Image
                       src={project.image}
                       alt={`Preview image for project ${project.number}`}
                       fill
-                      sizes="(max-width: 1152px) 100vw, 1152px"
+                      sizes="(max-width: 767px) 100vw, 50vw"
                       className={`object-cover transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:scale-100 ${
                         isActive ? "scale-105" : "scale-100"
                       }`}
                     />
                   )}
-                  <span
-                    aria-hidden="true"
-                    style={{ opacity: isActive ? 1 : 0 }}
-                    className="absolute inset-0 bg-black/40 transition-opacity duration-300 motion-reduce:transition-none"
+                  <button
+                    type="button"
+                    aria-label={`${isLocked ? "Unlock" : "Lock"} preview for ${project.title}`}
+                    aria-pressed={isLocked}
+                    onClick={() =>
+                      setLockedProject((currentProject) =>
+                        currentProject === project.number
+                          ? null
+                          : project.number,
+                      )
+                    }
+                    className="absolute inset-0 z-10 appearance-none border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
                   />
                   <span
-                    className={`absolute right-4 top-4 font-mono text-xs ${theme.muted}`}
+                    className={`pointer-events-none absolute right-4 top-4 font-mono text-xs ${theme.muted}`}
                   >
                     0{project.number}
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-4 border border-dashed transition-colors ${theme.frameOutline}`}
+                    className={`pointer-events-none absolute inset-4 border border-dashed transition-colors ${theme.frameOutline}`}
                   />
                   <div
+                    aria-hidden={!isActive}
                     style={{ opacity: isActive ? 1 : 0 }}
-                    className={`absolute inset-y-0 right-0 z-10 flex w-1/2 flex-col justify-end bg-[#20221f]/90 p-4 text-white transition-[opacity,transform] duration-300 sm:w-2/5 sm:p-8 motion-reduce:transition-none ${
-                      isActive ? "translate-x-0" : "translate-x-4"
-                    }`}
+                    className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-end overflow-y-auto bg-[#20221f]/90 p-4 text-white transition-opacity duration-500 sm:p-8 motion-reduce:transition-none"
                   >
                     <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-white/60">
                       Project 0{project.number}
                     </p>
-                    <h3 className="mb-3 text-lg font-medium leading-tight sm:text-2xl">
-                      {project.title}
-                    </h3>
+                    <div className="mb-3 flex items-center justify-between gap-4">
+                      <h3 className="min-w-0 flex-1 text-lg font-medium leading-tight sm:text-2xl">
+                        {project.title}
+                      </h3>
+                      <div className="flex shrink-0 gap-2">
+                        {project.website ? (
+                          <a
+                            href={project.website}
+                            target="_blank"
+                            rel="noreferrer"
+                            tabIndex={isActive ? 0 : -1}
+                            className={`rounded-sm border border-red-400/50 px-3 py-2 text-xs font-bold text-red-300 transition-colors hover:bg-red-400/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                              isActive ? "pointer-events-auto" : "pointer-events-none"
+                            }`}
+                          >
+                            Website
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            className={`cursor-not-allowed rounded-sm border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-white/40 ${
+                              isActive ? "pointer-events-auto" : "pointer-events-none"
+                            }`}
+                          >
+                            Website
+                          </button>
+                        )}
+                        {project.repo ? (
+                          <a
+                            href={project.repo}
+                            target="_blank"
+                            rel="noreferrer"
+                            tabIndex={isActive ? 0 : -1}
+                            className={`rounded-sm border border-yellow-300/50 px-3 py-2 text-xs font-bold text-yellow-200 transition-colors hover:bg-yellow-300/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                              isActive ? "pointer-events-auto" : "pointer-events-none"
+                            }`}
+                          >
+                            Repo
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            className={`cursor-not-allowed rounded-sm border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-white/40 ${
+                              isActive ? "pointer-events-auto" : "pointer-events-none"
+                            }`}
+                          >
+                            Repo
+                          </button>
+                        )}
+                      </div>
+                    </div>
                     <p className="text-xs leading-5 text-white/80 sm:text-sm sm:leading-6">
                       {project.description}
                       <br/><br/>
                       {project.reflection}
                     </p>
                   </div>
-                </Link>
+                </article>
               );
             })}
           </div>
