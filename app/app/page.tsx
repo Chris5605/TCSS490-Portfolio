@@ -57,7 +57,7 @@ const projects = [
     repo: "https://github.com/SZBro/rt-forecast",
     title: "Untitled Moonshot Project",
     description:
-      "Week 3 project update: continued work massaging data, a live server that automatically collects and processes data, and evaluation of the market baseline.",
+      "Week 4 project update: bugfixes on broken data imports, imported data from new sources including Wikidata.",
     reflection: "",
     tags: ["Python", "Data Science", "AI"],
   },
