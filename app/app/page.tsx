@@ -52,14 +52,36 @@ const projects = [
   },
   {
     number: 5,
-    image: "/Placeholder06.png",
+    image: "/RT-Forecast.png",
     website: null,
     repo: "https://github.com/SZBro/rt-forecast",
-    title: "Untitled Moonshot Project",
+    title: "RT Forecast",
     description:
-      "Week 4 project update: bugfixes on broken data imports, imported data from new sources including Wikidata.",
-    reflection: "",
+      "The moonshot project to cap off this course. Me and Skyler reunited to build a project that estimates Rotten Tomatoes scores on Kalshi. We collect a massive amount of data about films, reviews, directors, genres, and more from Kaggle, Kalshi, Rotten Tomatoes, and Wikidata, and have developed priors and trained a LightGBM model to attempt to predict the scores. Ultimately, we failed, producing a winning answer roughly 48% of the time.",
+    reflection: "I had a lot of fun working on this project. I was initally quite daunted by its scope, and struggled to find footing in the repository. I faced multiple setbacks, discovering that Rotten Tomatoes scraping and Kalshi Futures Training wouldn't be legal for us, causing us to have to redo a good chunk of our project timeline. Eventually though, I hit my stride and we got an incredible amount of work done. Although we didn't quite achieve what we wanted too, our data collection pipeline was quite extensive and I am proud of the entire project.",
     tags: ["Python", "Data Science", "AI"],
+  },
+  {
+    number: 6,
+    image: "/CrossStitcher.png",
+    website: "https://chris5605.github.io/Cross-Sticher/",
+    repo: "https://github.com/Chris5605/Cross-Sticher",
+    title: "Extra Artifact 1: Cross Sticher",
+    description:
+      "A lightweight webapp allowing users to produce cross-stitch patterns from images. Users can select image size, number of colors, and even select what colors they have available. Patterns can be exported as PNGs or PDFs, and a preview is displayed so a user can stitch their project straight from the browser! Also works on mobile.",
+    reflection: "This was my original idea for my 'for someone else' project. My girlfriend is an avid cross-stitcher, and so I designed the project to fit her specifications and feedback. All in all, I had a lot of fun developing this web app, and it proved to be a fairly simple iterative process. Overall, I think this project has been my smoothest experience with AI.",
+    tags: ["Web App", "Javascript", "AI"],
+  },
+  {
+    number: 7,
+    image: "/timelineinator.png",
+    website: "https://chris5605.github.io/timelineinator/",
+    repo: "https://github.com/Chris5605/timelineinator",
+    title: "Extra Artifact 2: Timelineinator",
+    description:
+      "A webapp that allows users to create interactive timelines from a set of people and events. The app allows for data to be imported and exported as csv files, as well as importing a large number of collections of intersing items, such as famous inventions, people, or novels. Additionally, people can be grouped by surname, allowing for families to be mapped out in time.", 
+    reflection: "This project was conceived out of a conversation with my mom about overlapping timelines of our ancestors and world events. She helped me compile a spreadsheet of my grandparents, great grandparents, and great great grandparents, and I devloped this app around it. I added additional functionality so that other people can use it and to add some perspective onto when things happened, and overall I think it turned out pretty good!",
+    tags: ["Web App", "Javascript", "AI"],
   },
 ];
 
